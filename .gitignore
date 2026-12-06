@@ -1,10 +1,15 @@
 repos/
 reports/bins/
 reports/inc/
+reports/spv/
 reports/vk_probe_hmi
 reports/kgsl_tl_probe
 reports/vk_tl_bench
 reports/vk_tl_split
 reports/vk_tl_waitcheck
+reports/vk_ubwc_bench
+reports/vk_a750_suite
+reports/vk_mut_ubwc_verify
+reports/egl_headless_bench
 *.so
 *.zip
