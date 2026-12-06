@@ -13,3 +13,8 @@ reports/vk_mut_ubwc_verify
 reports/egl_headless_bench
 *.so
 *.zip
+reports/vk_dxvk_ubwc_test
+reports/mr_*.json
+reports/upstream_open_mrs.json
+reports/upstream_kgsl_mrs.json
+reports/mr39751_notes.json
