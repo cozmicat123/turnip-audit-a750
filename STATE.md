@@ -1,5 +1,5 @@
 # STATE.md — Turnip Driver Audit (GTA V / Adreno 750 / Winlator Bionic)
-Next: COMPLETE — Import `Turnip-v27.0.0-20261205-r4-Banners-AIO.zip` (primary, upgraded from 20261124) and `Turnip_v27.0.0-R3.zip` (A/B challenger) from `/sdcard/Download/turnip-candidates/` into Winlator Bionic for in-game GTA V verification.
+Next: Audit MojoLauncher/mojoexec custom Vulkan loader (Zink hook) and MojoLauncher Freedreno vs Zink renderer setup on Adreno 750.
 
 ## Target Environment (Confirmed)
 - Device / GPU: Snapdragon 8 Gen 3, Adreno 750 (`FD750`, `a7xx_gen3`), Android KGSL (`/dev/kgsl-3d0` supports `IOCTL_KGSL_TIMELINE_CREATE` -> `ret=0 id=1`).
