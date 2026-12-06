@@ -1,0 +1,10 @@
+repos/
+reports/bins/
+reports/inc/
+reports/vk_probe_hmi
+reports/kgsl_tl_probe
+reports/vk_tl_bench
+reports/vk_tl_split
+reports/vk_tl_waitcheck
+*.so
+*.zip
