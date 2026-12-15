@@ -1,0 +1,85 @@
+=== BANNERS COMPARE 85e29f9...6562aeb ===
+  File "<string>", line 6
+    print(f["status"], fn, f"(+{f[\"additions\"]}/-{f[\"deletions\"]})")
+                                   ^
+SyntaxError: unexpected character after line continuation character
+curl: (23) Failure writing output to destination, passed 1370 returned 0
+=== MR 47105 FILES ===
+src/freedreno/ir3/tests/disasm.c
+src/freedreno/ir3/disasm-a3xx.c
+src/freedreno/ir3/instr-a3xx.h
+src/freedreno/ir3/ir3.c
+src/freedreno/ir3/ir3.h
+src/freedreno/ir3/ir3_cp.c
+src/freedreno/ir3/ir3_lexer.l
+src/freedreno/ir3/ir3_parser.y
+src/freedreno/ir3/ir3_print.c
+src/freedreno/isa/encode.c
+src/freedreno/isa/ir3-cat3.xml
+src/freedreno/isa/ir3-common.xml
+=== f657bc38 & c3e169fe DIFFS ===
+--- f657bc38 ---
+src/freedreno/vulkan/tu_device.cc 
+@@ -1325,8 +1325,8 @@ tu_get_properties(struct tu_physical_device *pdevice,
+       pdevice->info->props.line_width_max == 1.0 ? 0.0 : 0.5;
+    props->strictLines = !pdevice->info->props.is_a702;
+    props->standardSampleLocations = true;
+-   props->optimalBufferCopyOffsetAlignment = 128;
+-   props->optimalBufferCopyRowPitchAlignment = 128;
++   props->optimalBufferCopyOffsetAlignment = 64;
++   props->optimalBufferCopyRowPitchAlignment = 64;
+    props->nonCoherentAtomSize = 64;
+ 
+    props->apiVersion =
+--- c3e169fe ---
+src/freedreno/vulkan/tu_device.cc 
+@@ -2952,6 +2952,7 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+    device->instance = physical_device->instance;
+    device->physical_device = physical_device;
+    device->device_idx = device->physical_device->device_count++;
++   device->vm_bind_fence_fd = -1;
+ 
+    result = tu_drm_device_init(device);
+    if (result != VK_SUCCESS) {
+@@ -2985,7 +2986,6 @@ tu_CreateDevice(VkPhysicalDevice physicalDevice,
+    u_rwlock_init(&device->dma_bo_lock);
+    u_rwlock_init(&device->vm_bind_fence_lock);
+    mtx_init(&device->submit_mutex, mtx_plain);
+src/freedreno/vulkan/tu_knl_drm_msm.cc 
+@@ -115,6 +115,11 @@ msm_device_init(struct tu_device *dev)
+ static void
+ msm_device_finish(struct tu_device *dev)
+ {
++   if (dev->vm_bind_fence_fd != -1) {
++      close(dev->vm_bind_fence_fd);
++      dev->vm_bind_fence_fd = -1;
++   }
++
+    close(dev->fd);
+ }
+ 
+=== check_updates.sh ===
+#!/data/data/com.termux/files/usr/bin/sh
+set -e
+SINCE="${1:-2026-12-05}"
+echo "=== BUILDER HEADS & TAGS ==="
+for spec in \
+  "Banners-Turnip https://github.com/The412Banner/Banners-Turnip.git" \
+  "Adreno-Tools-Drivers https://github.com/StevenMXZ/Adreno-Tools-Drivers.git" \
+  "AdrenoToolsDrivers https://github.com/whitebelyash/AdrenoToolsDrivers.git"; do
+  set -- $spec; name=$1; url=$2; d="$HOME/turnip-audit/repos/$name"
+  if [ -d "$d/.git" ]; then git -C "$d" fetch --depth=20 --tags origin HEAD >/dev/null 2>&1 && git -C "$d" reset --hard FETCH_HEAD >/dev/null
+  else git clone --depth=20 "$url" "$d" >/dev/null 2>&1; fi
+  echo "--- $name @ $(git -C "$d" rev-parse --short HEAD) | latest tags: $(git -C "$d" tag --sort=-creatordate | head -n 3 | tr '\n' ' ') ---"
+  git -C "$d" log --since="$SINCE" --oneline | grep -vE "chore: update tracked hashes|docs: update build info" | head -n 10 || true
+done
+echo "=== MR 39751 STATUS ==="
+curl -sSL "https://gitlab.freedesktop.org/api/v4/projects/176/merge_requests/39751" | python3 -c 'import sys,json; m=json.load(sys.stdin); print("state:",m.get("state"),"draft:",m.get("draft"),"updated:",m.get("updated_at"),"sha:",m.get("sha"))'
+echo "=== UPSTREAM MESA TU & IR3 SINCE $SINCE ==="
+for p in "TU:src/freedreno/vulkan" "IR3:src/freedreno/ir3"; do
+  lbl="${p%%:*}"; path="${p#*:}"
+  curl -sSL "https://gitlab.freedesktop.org/api/v4/projects/176/repository/commits?path=${path}&since=${SINCE}T00:00:00Z&per_page=50" | python3 -c "
+import sys,json; arr=json.load(sys.stdin); print(f'--- ${lbl}: {len(arr)} commits ---')
+for c in arr[:20]: print(c['short_id'], c['committed_date'][:10], c['title'])
+"
+done

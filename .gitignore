@@ -18,3 +18,5 @@ reports/mr_*.json
 reports/upstream_open_mrs.json
 reports/upstream_kgsl_mrs.json
 reports/mr39751_notes.json
+drivers_*/
+logs/

@@ -1,0 +1,51 @@
+=== BUILDER HEADS & TAGS ===
+--- Banners-Turnip @ 6562aeb | latest tags: v27.0.0-20261209-r2 v27.0.0-20261209 v27.0.0-20261208-r3  ---
+b0b6c8f a830 split: also stand down for a renamed upstream version
+d993a17 release notes: plain opening paragraph before the warning and tables
+c10243a Merge feat/a830-indexed-split: Adreno 830 Cyberpunk 2077 hang workaround (A8xx + AIO)
+a856d30 A8xx + AIO: Adreno 830 Cyberpunk 2077 hang workaround (Mesa issue 17166)
+a8147c3 docs: Adreno 850 (and 812) in the README; BCn emulation tip in the README and release notes
+b7e4786 Merge feat/a8xx-a850: Adreno 850 support in the A8xx driver (patches/a850.py, shared with Banners-AIO)
+fa9e900 A8xx driver: Adreno 850 support (patches/a850.py, shared with Banners-AIO)
+a935bfb Merge feat/a850-tune: A850 own entry, draw parameters via VS input registers (0xa00a), DD-Turnip A850 fixes
+3fdf8eb release notes: A850 section listing every A850 change, credits and CTS result
+eadd315 release notes: A850 line (own entry, draw params via 0xa00a, DD-Turnip A850 fixes with credits)
+--- Adreno-Tools-Drivers @ e0d2d90 | latest tags: v886.6 v891.17 v40  ---
+--- AdrenoToolsDrivers @ 258fc21 | latest tags: stu_v1 stu_v2 tu_v30  ---
+=== MR 39751 STATUS ===
+state: opened draft: True updated: 2026-11-25T13:50:06.787Z sha: 630bef3ce5a73a9ad3360263e6acae9bb0181d3c
+=== UPSTREAM MESA TU & IR3 SINCE 2026-12-07 ===
+--- TU: 18 commits ---
+4a8bf17d 2026-12-09 freedreno,ir3: model dual wave pair dispatch of A8XX FS
+ae269c12 2026-12-09 freedreno: split the occupancy and WG wave limits for Adreno 840/829
+f657bc38 2026-12-09 tu: Lower optimalBufferCopy{Offset,RowPitch}Alignment
+c3e169fe 2026-12-09 tu: don't close vm_bind_fence_fd before finishing remaining BOs
+0ca98008 2026-12-08 vulkan: Rework scratch init
+bbc69d54 2026-12-08 tu: move fence_before helper into tu_knl.h
+b3068ad7 2026-12-07 tu: Use SUBPASS_FENCE only on a7xx gen2+
+34ac5bb8 2026-12-07 tu: Always use linear fragment shading rate attachments on a7xx gen1
+6c426ed5 2026-12-07 virtio/vdrm: fix the return value of vpipe_bo_map()
+a51bb292 2026-12-07 tu: Count occlusion queries outside of render passes around each tile
+a788d2fe 2026-12-07 tu: Split the sample counting pair out of occlusion query begin and end
+0dd04efa 2026-12-07 tu/autotune: Count samples passed per tile in GMEM
+f490b672 2026-12-07 tu: Bound the FDM offset LRZ padding by all layers of the image
+bbbda0aa 2026-12-07 tu: Bound the FDM offset LRZ padding by what GMEM can hold
+f0598773 2026-12-07 tu: Use the depth attachment's sample count for imageless FDM offsets
+55875927 2026-12-07 tu: Check the FDM tile aspect ratio against the final tile height
+e95c868c 2026-12-07 tu: Use legacy indirect draw packets on a6xx gen1 and gen2 when possible
+d4fa0bb9 2026-12-07 tu: Workaround DRAW_INDIRECT_MULTI fw issue on a6xx gen1 and gen2
+--- IR3: 14 commits ---
+4a8bf17d 2026-12-09 freedreno,ir3: model dual wave pair dispatch of A8XX FS
+ae269c12 2026-12-09 freedreno: split the occupancy and WG wave limits for Adreno 840/829
+7578f49e 2026-12-09 ir3: allow (ei) in non-start blocks in uniform control flow
+37af98ad 2026-12-09 ir3: use is_input for last-baryf stat
+e8933196 2026-12-09 ir3: fix last-baryf stat for shaders without (ei)
+95d89eb3 2026-12-08 freedreno/ir3: only build ir3 unit tests when with_tests is enabled
+c0eb605a 2026-12-08 ir3/sched: order kills after bary.f's with DAG edges
+df4ac901 2026-12-07 ir3: keep separate dominance stacks in merge_sets_interfere
+51310dda 2026-12-07 ir3: Implement QCTDD07824087 quirk on a7xx gen1
+8212596d 2026-12-07 ir3: make sure ir3_context_error is actually NORETURN
+f53fafe8 2026-12-07 ir3: Add mad32.bf16
+674f7994 2026-12-07 ir3: Add mad32.u16
+1fb39f03 2026-12-07 ir3: Add some missing instruction names
+71b1ea63 2026-12-07 ir3/cf: only fold when all uses convert to the same size

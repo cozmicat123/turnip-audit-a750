@@ -1,0 +1,33 @@
+=== MR 47105 COMMITS & DIFF STAT ===
+f53fafe8 ir3: Add mad32.bf16
+674f7994 ir3: Add mad32.u16
+1fb39f03 ir3: Add some missing instruction names
+bd7fda0b ir3: Split out #instruction-cat3-flex
+64610043 ir3: Rename cat3 SRCn_NEG -> SRCn_MOD
+=== CANDIDATE UPSTREAM COMMITS (GitLab API) ===
+f657bc38 tu: Lower optimalBufferCopy{Offset,RowPitch}Alignment The Android Vulkan profile requires these to be at most 64. This also matches the blob driver. Signed-off-by: Valentine Burley <valentine.burley@collabora.com> Part-o
+c3e169fe tu: don't close vm_bind_fence_fd before finishing remaining BOs tu_DestroyDevice() closed device->vm_bind_fence_fd without resetting it to -1 before finishing vis_stream_bo, null_accel_struct_bo, copy_timestamp_cs_pool, 
+0ca98008 vulkan: Rework scratch init Allows the driver to batch everything together. Reviewed-by: Sagar Ghuge <sagar.ghuge@intel.com> Reviewed-by: Natalie Vock <nat@pixelcluster.dev> Part-of: <https://gitlab.freedesktop.org/mesa/
+a51bb292 tu: Count occlusion queries outside of render passes around each tile An occlusion query begun outside of a render pass emitted one ZPASS_DONE pair around everything it contained. GMEM rendering can be preempted between 
+0dd04efa tu/autotune: Count samples passed per tile in GMEM GMEM rendering can be preempted between tiles, and the sample count isn't kept across the context switch, so a ZPASS_DONE pair around a whole GMEM render pass can count 
+7578f49e ir3: allow (ei) in non-start blocks in uniform control flow We currently only allow (ei) in the start block because it needs to happen in uniform control flow. Relax this restriction by allowing it to be set in blocks th
+c0eb605a ir3/sched: order kills after bary.f's with DAG edges Kills were held back in check_instr() until every bary.f in the block was scheduled. A bary.f can depend on the kill though, e.g. interpolateAtOffset() with an offset 
+df4ac901 ir3: keep separate dominance stacks in merge_sets_interfere merge_sets_interfere() walks the definitions of both merge sets in dominance order and keeps a stack of definitions that dominate the current definition. The st
+71b1ea63 ir3/cf: only fold when all uses convert to the same size try_conversion_folding() retypes the sources of all uses of the folded instruction to the dst type of the conversion it folds. all_uses_safe_conv() only checks tha
+=== BANNERS NEW PATCH GUARDS (in repos/The412Banner_Banners-Turnip) ===
+--- MISSING: patches/a830_indexed_draw_split.py ---
+--- MISSING: patches/a850.py ---
+--- MISSING: patches/one/a850_draw_param_sysvals.py ---
+--- patches/one/one_gpu_gates.py ---
+3:One driver: limit the A8xx recipe's global changes to A8xx chips at runtime.
+5:The One driver is built from the A8xx recipe (patches/a8xx_gen8.patch plus Max's
+6:patches/a8xx-winnative series through apply_common.sh) and patches/a710-720.py, so a
+8:chip ID at startup. Five parts of the A8xx recipe act on every GPU; this script turns
+9:each one into a check on the chip, so A6xx and A7xx keep what the standard driver does:
+14:  2. gen8 "HACK: tu: enforce TU_DEBUG=nocb": only when the device is gen 8.
+15:  3. winnative 0001 mesh shaders: exposed on chip >= 8 instead of >= 7, and the
+18:  4. winnative 0002 half-wave subgroups: minSubgroupSize halved on chip >= 8 only
+19:     (it also switched on for A7xx and A6xx gen4 through has_getfiberid).
+20:  5. gen8 pipeline patch "FDM for A810,825,829,830": its A830 check was always true, so
+22:     the two A830 chip IDs.
+23:  6. a8xx-dd 0006 shuffle broadcast: the new lowering only on ir3 gen >= 8.

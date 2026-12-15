@@ -1,37 +1,40 @@
 # STATE.md — Turnip Driver Audit (Adreno 750 / Winlator Bionic & MojoLauncher)
-Next: COMPLETE — `Turnip-v27.0.0-20261205-r4-Banners-AIO.zip` (`aef7195d4f`) is the uncontested primary pick for both Winlator Bionic (GTA V / DXVK) and MojoLauncher (MC Vulkan `26.2–26.4` & Zink; `zinkPreferSystemDriver=false`, `PREF_UBWC_WORKAROUND=false`). Run `./check_updates.sh 2026-12-07` for future checks.
+Next: COMPLETE — `Turnip-v27.0.0-20261215-r2-Banners-AIO.zip` (`3ce7068f30`) is the uncontested primary pick for Winlator Bionic (GTA V / DXVK) and MojoLauncher (MC Vulkan & Zink; `zinkPreferSystemDriver=false`, `PREF_UBWC_WORKAROUND=false`). Run `./check_updates.sh 2026-12-16` for future checks.
 
 ## Target Environment (Confirmed)
-- Device / GPU: Snapdragon 8 Gen 3, Adreno 750 (`FD750`, `a7xx_gen3`), Android KGSL (`/dev/kgsl-3d0` supports `IOCTL_KGSL_TIMELINE_CREATE` -> `ret=0 id=1`).
+- Device / GPU: Snapdragon 8 Gen 3, Adreno 750 (`FD750`, `a7xx_gen3`), Android KGSL (`/dev/kgsl-3d0` `IOCTL_KGSL_TIMELINE_CREATE` -> `ret=0 id=1`).
 - Winlator Stack: Winlator Bionic (StevenMXZ), FEXCore `2611` (`Intermediate`), GTA V Legacy (DX11), DXVK `3.1.1-1-gplasync-arm64ec` (`Async: ON`, `Async Cache: ON`, `Max Frame Latency: OFF`), VKD3D `None`.
 - A740 UBWC note: `tp_ubwc_flag_hint` toggle is `FD740`-only (`8g2_oneui.py` / `0001-oneui-ubwc-hint.patch`); keep OFF on `FD750`.
 
-## Headless Adreno 750 Verification & Microbenchmarks (Warmed Up, 2026-12-07)
-- **DXVK D3D11 Mutable-Image UBWC (`doitsujin/dxvk` + `vk_dxvk_ubwc_test`):** DXVK always passes `VkImageFormatListCreateInfo` for non-planar mutable color textures (`d3d11_texture.cpp:89-93`, `dxvk_image.cpp:288-309`). Live A750 probe proves upstream `DEC5_AIO` already enables UBWC on all 6 DXVK D3D11 families (`RGBA8_sRGB`, `RGBA8_TYP`, `BGRA8_sRGB`, `R10A2_TYP`, `R32_TYP` = `4210688 B`; `RGBA16_TYP` = `8421376 B`), identical to `STEVEN_R3`. (`STEVEN_R3`'s `tu-vauzi-mutable-ubwc.patch` only helps apps omitting format lists—`17.06/16.72 ms` vs `53.99/54.40 ms` in `vk_ubwc_bench`—with `0/0` RT/fast-clear aliasing errors.)
-- **Graphics Pipeline Bind CPU (`vk_a750_suite`, `20k` binds, upstream `2cf3bd78`):** `DEC5_AIO=4.41 ms (220 ns/bind)` vs `DEC5_STD=5.17 ms (258 ns/bind)` vs `STEVEN_R3=7.73 ms (387 ns/bind)` vs `MOJO_2631=8.34 ms (417 ns/bind)` (**1.76x–1.89x faster** on `DEC5_AIO`).
-- **Timeline / Submit (`vk_tl_split` + `vk_tl_waitcheck` + `vk_tl_bench`):** `DEC5_AIO` `fill256k=11.93 ms` (`submit=14.0 us`, `query=2.2 us`), `empty_cb=10.11 ms`, `roundtrip=193.8 us`, `tl_400=21.83 ms (54.6 us/sub)` vs `MOJO_2631` `fill256k=12.34 ms`, `roundtrip=237.1 us`, `tl_400=24.49 ms` vs `tu_v32`/`sync-V32` `54.79–64.26 ms` (~4.5–5x slower).
-- **CS 2D-Array Write (`256x256x32`, 40 dispatches):** Warmed up ~equal (`20.90–21.54 ms`).
-- **Headless Mojo EGL (`egl_headless_bench`):** `eglInitialize` fails under `EGL_PLATFORM_SURFACELESS_MESA` on both `kgsl` and `zink`.
+## Headless Adreno 750 Verification & Microbenchmarks (Warmed Up, 2026-12-16)
+- **DXVK D3D11 Mutable-Image UBWC (`doitsujin/dxvk` + `vk_dxvk_ubwc_test`):** DXVK passes `VkImageFormatListCreateInfo` for non-planar mutable color textures (`d3d11_texture.cpp:89-93`, `dxvk_image.cpp:288-309`). `DEC15_AIO`, `DEC15_STD`, `STEVEN_R4`, `STEVEN_R4P` all enable UBWC on all 6 DXVK families (`4210688 B` / `8421376 B`, `0/0` aliasing errors, `vk_ubwc_bench` `immut=13.05–13.83 ms`).
+- **Graphics Pipeline Bind CPU (`vk_a750_suite`, `20k` binds):** `DEC15_AIO=3.65 ms (183 ns/bind)`, `STEVEN_R4P=3.69 ms`, `STEVEN_R4=3.73 ms`, `DEC15_STD=4.60 ms` vs `PURPLE_T31=7.39 ms`, `PURPLE_T31V1=8.23 ms`, `PURPLE_T31V2=8.27 ms` (**2.0x–2.26x slower** on MrPurple; `MOJO_2631=8.34 ms`).
+- **CS 2D-Array Write (`256x256x32`, 40 dispatches):** `DEC15_AIO=14.75 ms` vs `DEC15_STD=18.14 ms` vs `STEVEN_R4/R4P=21.22–21.28 ms` vs `PURPLE_T31x=24.49–29.06 ms`.
+- **Timeline / Submit (`vk_tl_split` + `vk_tl_bench`):** `DEC15_AIO` `empty_cb=5.17 ms`, `fill256k=5.49 ms`, `tl_400=10.74 ms (26.8 us/sub)`; `STEVEN_R4P` `5.58 / 5.84 / 8.90 ms`; `DEC15_STD` `5.79 / 5.03 / 9.50 ms`; `PURPLE_T31/T31V1` `8.78–10.14 / 10.20–11.59 / 9.07 ms`.
 
-## Final Candidate Picks (2026-12-07)
-### 1. The412Banner `Banners-AIO` (`Turnip-v27.0.0-20261205-r4-Banners-AIO.zip`, `85e29f9`) — **UNCONTESTED PRIMARY**
-- Live: `Mesa 27.0.0-devel (git-aef7195d4f)`, Vulkan `1.4.368`, `177` exts (`+VK_EXT_pipeline_robustness`), `maxComputeSharedMemorySize=32768`, `meshShader=0`, upstream `heapUsage` (`a5b7ecdf`), `8.3M` `.so`.
-- Wins: `2cf3bd78` (1.76x faster bind), `8d91b023` (A750 `ir3` prefetch caps), `be1c9063`/`38c71656`, `98d11362`/`62c89fff`, `5de9701e`, `c99d3b50` (Zink), `a4a7807c`/`7e40a350`/`9e285a37`; AIO-only `u_gralloc_aimapper.c`, safe `u_gralloc_fallback.c`, AHB UBWC swapchain hint, `dd/tu/0001`, `dd/nir/0001`. (`Standard` `20261205-r4` is clean WSI fallback.)
+## Final Candidate Picks (2026-12-16)
+### 1. The412Banner `Banners-AIO` (`Turnip-v27.0.0-20261215-r2-Banners-AIO.zip`, `0777331`) — **UNCONTESTED PRIMARY**
+- Live: `Mesa 27.0.0-devel (git-3ce7068f30)`, Vulkan `1.4.370`, `177` exts, `maxComputeSharedMemorySize=32768`, `meshShader=0`, upstream `heapUsage`, `8.58M` `.so`.
+- New since `20261205-r4`: upstream `f657bc38` (lower buffer copy alignment), `c3e169fe`, `b6d490ea`, GMEM autotune occlusion queries (`a51bb292`/`a788d2fe`/`0dd04efa`), `b3068ad7`; plus AIO `1abc5c7` (DD-Turnip v1.6.0): `tu/0002` (serialized retained LTO NIR), `tu/0003` (release oversized CS BOs on reset), `tu/0004` (hardware slot layout mapping), `tu/0006` (`tu_expose_device_local_only_memory_type=true` for native Vulkan), `tu/0007-0008` (`VK_EXT_descriptor_heap` behind `TU_EXPERIMENTAL`), keeping `AIMapper` + safe gralloc + AHB UBWC swapchain hint. (`Standard` `20261215-r2` is clean WSI fallback.)
 
-### 2. StevenMXZ `v27.0.0-R3` (`Turnip_v27.0.0-R3.zip`, `v40`) — **SUPERSEDED**
-- No new Turnip release since `2026-11-23` (`c5ef4bdfab`, `176` exts). `tu-vauzi-mutable-ubwc.patch` is redundant for DXVK D3D11; 1.76x slower pipeline binds and ~12 days behind upstream.
+### 2. StevenMXZ `v27.0.0-R4` / `R4-patch` (`1d4a3f2`) — **RUNNER-UP / SUPERSEDED**
+- `STEVEN_R4` (`da3f9ea9b1`, `1.4.370`, `8.62M`): caught up to `2cf3bd78` (`3.73 ms` bind), has `AIMapper` + `tu-vauzi-mutable-ubwc.patch` (`mut_nolist=13.01 ms`, redundant for DXVK), lacks DD v1.6.0 (`0002`–`0006`).
+- `STEVEN_R4P` (`dbfb907dbf`): adds `0002-mr45752-a7xx-gen1-fixes.patch` and `0003-re-engine-a6xx-a7xx-gen1.patch` (both `a7xx_gen1`-only; zero A750 benefit) and drops `vauzi`.
 
-### 3. whitebelyash `tu_v32` (`258fc21`) — **SKIP**
+### 3. MrPurple666 `purple-turnip` (`T31v2` / `T31` / `T31v1`) — **SKIP / DISQUALIFIED**
+- Closed-source (`PurpleVK 27.0.0-devel (git-4679de8e41)`, HTTP 404 on upstream Mesa; `freedreno-CI` stale since `2023-06-09`), Vulkan `1.4.368`, `176` exts, no `AIMapper`, bloated `10.7–12.9M` `.so`, non-upstream `maxComputeSharedMemorySize=65536` on A750, 2.0x–2.26x slower pipeline binds (`7.39–8.27 ms`).
+- **Critical `T31v2` defect:** hard-disables UBWC globally on all images (`img1024 base=4194304`, all 6 DXVK formats `4194304`/`8388608` even with `TU_DEBUG=""`), causing a **4.1x copy/blit bandwidth regression** (`53.92/53.99 ms` vs `13.05–13.83 ms`).
+
+### 4. whitebelyash `tu_v32` (`258fc21`) — **SKIP**
 - Unchanged (`Mesa 26.3.0-devel`, `9c7e022677`, `174` exts); disqualified (`nocb`, broken `is_a830` MSAA, unsafe gralloc fallback, cache UUID bug, pre-MR 44838 stall).
 
-## MojoLauncher Audit (`MojoLauncher @ a75d895`, `mojoexec @ 52e770a`, `MojoLauncher-release (2).apk`)
-- **Custom Turnip overrides BOTH native Vulkan & Zink:** `lwjgl_dlopen_hook.c:30-33` -> `mojoexec_acq_vulkan_handle()` -> `libmjlvlk.so`; Zink calls `MojoExec.preloadVulkan()` (`MesaRenderSpec.java:69,156`) and `libgallium_dri.so` references `libmjlvlk.so`.
-- **Built-in Turnip (`14M`):** `Mesa 26.3.1 (git-977d606575)` (`mojo/26.3`), `159` exts (18 fewer than `DEC5_AIO`), 1.89x slower `vkCmdBindPipeline`, ~11–25% slower submit/roundtrip.
-- **Freedreno (`freedreno_kgsl`) vs Zink (`vulkan_zink`):** Both run from bundled `Mesa 26.3.1` `libgallium_dri.so`; `freedreno_kgsl` is native Gallium GL on KGSL (ignores custom Turnip), `vulkan_zink` routes through custom `DEC5_AIO`.
+## MojoLauncher Audit (`MojoLauncher @ a75d895`, `mojoexec @ 52e770a`)
+- Custom Turnip overrides BOTH native Vulkan & Zink (`libmjlvlk.so`); built-in Turnip (`Mesa 26.3.1`, `159` exts) is 2.28x slower in `vkCmdBindPipeline` than `DEC15_AIO`. `freedreno_kgsl` is native Gallium GL on KGSL (ignores custom Turnip).
 
 ## Open Upstream Mesa MRs to Watch (`gitlab.freedesktop.org/mesa/mesa`)
-- `!46400` (`tu: Implement VK_KHR_pipeline_binary`), `!46556` (`[DRAFT] ir3: keep the preamble early on GPUs with early preamble`), `!47105` (`ir3: getting mad'er`), `!39751` (`[DRAFT] tu/kgsl: timeline-based queue and sync primitives`).
+- `!46400` (`VK_KHR_pipeline_binary`), `!46556` (`ir3` early preamble), `!47105` (`ir3: getting mad'er`), `!39751` (`[DRAFT] tu/kgsl: timeline-based queue and sync primitives`).
 
 ## Log
 - 2026-11-24: Phases 1–3 complete with timeline semaphore isolation on Adreno 750.
-- 2026-12-07: Promoted `Banners-AIO v27.0.0-20261205-r4` (`aef7195d4f`) to uncontested primary after proving upstream Turnip already enables UBWC on all 6 DXVK D3D11 format families; audited MojoLauncher + open Mesa MRs.
+- 2026-12-07: Promoted `Banners-AIO v27.0.0-20261205-r4` (`aef7195d4f`); audited MojoLauncher + DXVK UBWC format lists.
+- 2026-12-16: Promoted `Banners-AIO v27.0.0-20261215-r2` (`3ce7068f30` + DD v1.6.0); audited `StevenMXZ R4`/`R4-patch` and closed-source `MrPurple666 T31`/`T31v1`/`T31v2` (disqualified: `T31v2` hard-disables UBWC, 4.1x bandwidth loss; all `T31x` 2x+ slower binds).

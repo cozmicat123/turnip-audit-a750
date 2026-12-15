@@ -1,0 +1,98 @@
+=== EXTENSIONS & MEMORY TYPES DIFF (vs DEC5_AIO) ===
+DEC5_AIO exts=0
+DEC15_AIO    exts=  0 +[] -[] | img1024_bytes base=4210688 mut_swap=4210688 mut_nolist=4194304
+DEC15_STD    exts=  0 +[] -[] | img1024_bytes base=4210688 mut_swap=4210688 mut_nolist=4194304
+STEVEN_R4    exts=  0 +[] -[] | img1024_bytes base=4210688 mut_swap=4210688 mut_nolist=4210688
+STEVEN_R4P   exts=  0 +[] -[] | img1024_bytes base=4210688 mut_swap=4210688 mut_nolist=4194304
+PURPLE_T31V2 exts=  0 +[] -[] | img1024_bytes base=4194304 mut_swap=4194304 mut_nolist=4194304
+PURPLE_T31   exts=  0 +[] -[] | img1024_bytes base=4210688 mut_swap=4210688 mut_nolist=4194304
+PURPLE_T31V1 exts=  0 +[] -[] | img1024_bytes base=4210688 mut_swap=4210688 mut_nolist=4194304
+=== PURPLE T31 vs T31V2 .rodata STRING DIFF ===
+  ADDED in T31V2: ['calculate_normalized_center(bref-vk_ir_header_ref1;u641;u1;', 'encode_leaf_node(u1;u641;u641;u641;bref-tu_accel_struct_header_ref1;', 'fetch_task(bref-vk_ir_header_ref1;b1;', 'find_first_src_elem(u1;u1;u1;u1;u1;b1;bref-key32_id_pair_ref1;', 'find_first_src_elem(u1;u1;u1;u1;u1;b1;bref-key64_id_pair_ref1;', 'get_key32(bref-vk_ir_header_ref1;u641;u1;', 'get_key64(bref-vk_ir_header_ref1;u641;u1;', 'load_keyvals_split(struct-key32_id_pair-u1-u11[s216172782];bref-key32_id_pair_ref1;u1;u1;u1;u1;', 'load_keyvals_split(struct-key64_id_pair-u1-u1-u11[s216172782];bref-key64_id_pair_ref1;u1;u1;u1;u1;', 'per_wg_merge(u1;u1;u1;bref-key32_id_pair_ref1;bref-key32_id_pair_ref1;', 'per_wg_merge(u1;u1;u1;bref-key64_id_pair_ref1;bref-key64_id_pair_ref1;', 'set_next_task_count(bref-vk_ir_header_ref1;u1;', 'store_keyvals_to_global(struct-key32_id_pair-u1-u11[s216172782];bref-key32_id_pair_ref1;u1;u1;', 'store_keyvals_to_global(struct-key64_id_pair-u1-u1-u11[s216172782];bref-key64_id_pair_ref1;u1;u1;', 'task_count(bref-vk_ir_header_ref1;']
+  REMOVED in T31V2: ['calculate_normalized_center(1;u641;u1;', 'encode_leaf_node(u1;u641;u641;u641;1;', 'fetch_task(1;b1;', 'find_first_src_elem(u1;u1;u1;u1;u1;b1;1;', 'get_key32(1;u641;u1;', 'get_key64(1;u641;u1;', 'load_keyvals_split(struct-key32_id_pair-u1-u11[s216172782];1;u1;u1;u1;u1;', 'load_keyvals_split(struct-key64_id_pair-u1-u1-u11[s216172782];1;u1;u1;u1;u1;', 'per_wg_merge(u1;u1;u1;1;1;', 'set_next_task_count(1;u1;', 'store_keyvals_to_global(struct-key32_id_pair-u1-u11[s216172782];1;u1;u1;', 'store_keyvals_to_global(struct-key64_id_pair-u1-u1-u11[s216172782];1;u1;u1;', 'task_count(1;', 'vk_ir_triangle_node_get_quad_ref(1;', 'vk_prefix_scan(vu4;1;u1;']
+=== LIVE A750 BENCHMARKS (WARMED UP) ===
+--- DEC15_AIO ---
+ DXVK_UBWC(1024^2): RGBA8_sRGB=4210688 RGBA8_TYP=4210688 BGRA8_sRGB=4210688 R10A2_TYP=4210688 RGBA16_TYP=8421376 R32_TYP=4210688 RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0 RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0 
+ mut_alias_err: RGBA8=0/65536 BGRA8=0/65536 R32U=0/65536 cs_arr256x32 size=8519680 | 40dispatches=14.75ms gfx_bind_20k total=3.65ms (183ns/bind) 
+ empty_cb total=5.17ms | submit=7.6us/op query=1.7us/op wait=16.0us/op fill256k total=5.49ms | submit=7.1us/op query=1.6us/op wait=18.1us/op 
+--- DEC15_STD ---
+ DXVK_UBWC(1024^2): RGBA8_sRGB=4210688 RGBA8_TYP=4210688 BGRA8_sRGB=4210688 R10A2_TYP=4210688 RGBA16_TYP=8421376 R32_TYP=4210688 RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0 RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0 
+ mut_alias_err: RGBA8=0/65536 BGRA8=0/65536 R32U=0/65536 cs_arr256x32 size=8519680 | 40dispatches=18.14ms gfx_bind_20k total=4.60ms (230ns/bind) 
+ empty_cb total=5.79ms | submit=7.0us/op query=2.2us/op wait=19.3us/op fill256k total=5.03ms | submit=6.5us/op query=1.7us/op wait=16.3us/op 
+--- STEVEN_R4 ---
+ DXVK_UBWC(1024^2): RGBA8_sRGB=4210688 RGBA8_TYP=4210688 BGRA8_sRGB=4210688 R10A2_TYP=4210688 RGBA16_TYP=8421376 R32_TYP=4210688 RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0 RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0 
+ mut_alias_err: RGBA8=0/65536 BGRA8=0/65536 R32U=0/65536 cs_arr256x32 size=8519680 | 40dispatches=21.28ms gfx_bind_20k total=3.73ms (186ns/bind) 
+ empty_cb total=6.20ms | submit=6.5us/op query=1.6us/op wait=22.5us/op fill256k total=6.83ms | submit=6.8us/op query=1.4us/op wait=25.1us/op 
+--- STEVEN_R4P ---
+ DXVK_UBWC(1024^2): RGBA8_sRGB=4210688 RGBA8_TYP=4210688 BGRA8_sRGB=4210688 R10A2_TYP=4210688 RGBA16_TYP=8421376 R32_TYP=4210688 RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0 RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0 
+ mut_alias_err: RGBA8=0/65536 BGRA8=0/65536 R32U=0/65536 cs_arr256x32 size=8519680 | 40dispatches=21.22ms gfx_bind_20k total=3.69ms (185ns/bind) 
+ empty_cb total=5.58ms | submit=6.2us/op query=2.9us/op wait=18.4us/op fill256k total=5.84ms | submit=5.7us/op query=2.3us/op wait=20.6us/op 
+--- PURPLE_T31V2 ---
+ DXVK_UBWC(1024^2): RGBA8_sRGB=4194304 RGBA8_TYP=4194304 BGRA8_sRGB=4194304 R10A2_TYP=4194304 RGBA16_TYP=8388608 R32_TYP=4194304 RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0 RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0 
+ mut_alias_err: RGBA8=0/65536 BGRA8=0/65536 R32U=0/65536 cs_arr256x32 size=8388608 | 40dispatches=24.81ms gfx_bind_20k total=8.27ms (413ns/bind) 
+ empty_cb total=5.54ms | submit=6.7us/op query=1.7us/op wait=18.9us/op fill256k total=6.35ms | submit=8.8us/op query=2.2us/op wait=20.5us/op 
+--- PURPLE_T31 ---
+ DXVK_UBWC(1024^2): RGBA8_sRGB=4210688 RGBA8_TYP=4210688 BGRA8_sRGB=4210688 R10A2_TYP=4210688 RGBA16_TYP=8421376 R32_TYP=4210688 RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0 RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0 
+ mut_alias_err: RGBA8=0/65536 BGRA8=0/65536 R32U=0/65536 cs_arr256x32 size=8519680 | 40dispatches=24.49ms gfx_bind_20k total=7.39ms (370ns/bind) 
+ empty_cb total=8.78ms | submit=9.6us/op query=1.7us/op wait=31.5us/op fill256k total=11.59ms | submit=11.5us/op query=1.6us/op wait=44.3us/op 
+--- PURPLE_T31V1 ---
+ DXVK_UBWC(1024^2): RGBA8_sRGB=4210688 RGBA8_TYP=4210688 BGRA8_sRGB=4210688 R10A2_TYP=4210688 RGBA16_TYP=8421376 R32_TYP=4210688 RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0 RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0 
+ mut_alias_err: RGBA8=0/65536 BGRA8=0/65536 R32U=0/65536 cs_arr256x32 size=8519680 | 40dispatches=29.06ms gfx_bind_20k total=8.23ms (411ns/bind) 
+ empty_cb total=10.14ms | submit=8.7us/op query=3.0us/op wait=38.4us/op fill256k total=10.20ms | submit=10.5us/op query=1.7us/op wait=37.9us/op 
+
+=== EXACT EXTENSION & REPORT DIFF ===
+BASE DEC5_AIO: 13 exts
+  DEC15_AIO   : 13 exts | +[] | -[]
+  DEC15_STD   : 13 exts | +[] | -[]
+  STEVEN_R4   : 13 exts | +[] | -[]
+  STEVEN_R4P  : 13 exts | +[] | -[]
+  PURPLE_T31V2: 13 exts | +[] | -[]
+  PURPLE_T31  : 13 exts | +[] | -[]
+  PURPLE_T31V1: 13 exts | +[] | -[]
+=== STEVENMXZ build_turnip.sh PATCH LOGIC ===
+apply_android_infra() {
+    local script
+    for script in android/fix_gralloc_flushall.py android/add_aimapper_gralloc.py \
+                  android/add_ubwc_swapchain_usage.py; do
+        python3 -B "$REPO_ROOT/patches/$script"
+    done
+    grep -Fq 'U_GRALLOC_TYPE_AIMAPPER' src/util/u_gralloc/u_gralloc.h
+    grep -Fq 'vk_memory_budget_used(physical_device->memory_budget, 0)' src/freedreno/vulkan/tu_device.cc
+}
+apply_extra_common_patches() {
+    apply_patch a6xx/0002-kgsl-context-recovery.patch
+    apply_patch common/tu-vauzi-mutable-ubwc.patch
+}
+apply_a7xx_patches() {
+    apply_patch a7xx/0002-mr45752-a7xx-gen1-fixes.patch
+    apply_patch a7xx/0003-re-engine-a6xx-a7xx-gen1.patch
+    if [ "${1:-}" = "oneui" ]; then
+        apply_patch a7xx/0001-oneui-ubwc-hint.patch
+    fi
+}
+apply_a8xx_patches() {
+    local script patch_file
+=== BANNERS DD v1.6.0 0004 & 0006 SUMMARY ===
+13:tu_expose_device_local_only_memory_type already adds a DEVICE_LOCAL-only
+34:+            <option name="tu_expose_device_local_only_memory_type" value="false" />
+52:-            <option name="tu_expose_device_local_only_memory_type" value="true" />
+65:-        B("tu_expose_device_local_only_memory_type", False,
+67:+        B("tu_expose_device_local_only_memory_type", True,
+Subject: [PATCH] tu: Map pipeline layout sets onto hardware slots, skipping
+=== VK_UBWC_BENCH & VK_TL_BENCH (WARMED UP) ===
+[DEC15_AIO] UBWC:  immut img2048_B=16842752 | copy80=13.83ms | blit80=14.01ms mut_nolist img2048_B=16777216 | copy80=55.62ms | blit80=55.59ms 
+[DEC15_AIO] TL:   fence_400=9.28_ms (23.2_us/sub) | tl_400=10.74_ms (26.8_us/sub) | poll0_200=11.57_ms (to=200) 
+[DEC15_STD] UBWC:  immut img2048_B=16842752 | copy80=13.10ms | blit80=13.10ms mut_nolist img2048_B=16777216 | copy80=54.23ms | blit80=54.41ms 
+[DEC15_STD] TL:   fence_400=10.91_ms (27.3_us/sub) | tl_400=9.50_ms (23.8_us/sub) | poll0_200=11.83_ms (to=200) 
+[STEVEN_R4] UBWC:  immut img2048_B=16842752 | copy80=13.28ms | blit80=13.30ms mut_nolist img2048_B=16842752 | copy80=13.01ms | blit80=13.00ms 
+[STEVEN_R4] TL:   fence_400=10.11_ms (25.3_us/sub) | tl_400=10.40_ms (26.0_us/sub) | poll0_200=11.88_ms (to=200) 
+[STEVEN_R4P] UBWC:  immut img2048_B=16842752 | copy80=13.05ms | blit80=13.00ms mut_nolist img2048_B=16777216 | copy80=54.13ms | blit80=54.20ms 
+[STEVEN_R4P] TL:   fence_400=9.20_ms (23.0_us/sub) | tl_400=8.90_ms (22.2_us/sub) | poll0_200=12.06_ms (to=200) 
+[PURPLE_T31V2] UBWC:  immut img2048_B=16777216 | copy80=53.92ms | blit80=53.99ms mut_nolist img2048_B=16777216 | copy80=54.01ms | blit80=53.96ms 
+[PURPLE_T31V2] TL:   fence_400=9.76_ms (24.4_us/sub) | tl_400=8.71_ms (21.8_us/sub) | poll0_200=12.22_ms (to=200) 
+[PURPLE_T31] UBWC:  immut img2048_B=16842752 | copy80=13.03ms | blit80=13.12ms mut_nolist img2048_B=16777216 | copy80=54.14ms | blit80=53.97ms 
+[PURPLE_T31] TL:   fence_400=9.32_ms (23.3_us/sub) | tl_400=9.07_ms (22.7_us/sub) | poll0_200=12.08_ms (to=200) 
+=== CHECK PURPLE_T31V2 WITH TU_DEBUG= ===
+  DXVK_UBWC(1024^2): RGBA8_sRGB=4194304 RGBA8_TYP=4194304 BGRA8_sRGB=4194304 R10A2_TYP=4194304 RGBA16_TYP=8388608 R32_TYP=4194304
+  RT_RGBA8_alias: RGBA8=0/0 BGRA8=0/0 SRGB=hash:301885c5 R32U=0/0 R16G16U=0/0
+  RT_BGRA8_alias: RGBA8=0/0 BGRA8=0/0
