@@ -20,3 +20,5 @@ reports/upstream_kgsl_mrs.json
 reports/mr39751_notes.json
 drivers_*/
 logs/
+reports/vk_fuzzy_bench
+reports/vk_fuzzy_bench_v2

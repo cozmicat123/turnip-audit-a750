@@ -1,0 +1,32 @@
+=== DEC15_AIO_1 ===
+DEV: Turnip Adreno (TM) 750 | api=1.4.370 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.5MB BC1=22.1MB BC3=44.1MB ASTC4x4=44.1MB ASTC6x6=25.9MB
+RES_GPU(ASTC4x4_32L): 864p=2.67ms 960p=3.14ms 1080p=3.82ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=2.09ms gpu=7.00ms wall=8.21ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=3.36ms gpu=10.30ms wall=11.93ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=4.44ms gpu=14.60ms wall=16.60ms
+CANARY_1440p: start=6.06ms end=5.82ms drift=-4.1% | gpu_temp=52.2->72.4C
+=== SYSTEM ===
+DEV: Adreno (TM) 750 | api=1.3.128 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.4MB BC1=21.6MB BC3=42.9MB ASTC4x4=42.9MB ASTC6x6=21.5MB
+RES_GPU(ASTC4x4_32L): 864p=2.53ms 960p=2.92ms 1080p=3.67ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=1.59ms gpu=6.66ms wall=7.72ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=2.05ms gpu=10.12ms wall=11.30ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=3.18ms gpu=14.29ms wall=15.76ms
+CANARY_1440p: start=5.62ms end=6.49ms drift=15.5% | gpu_temp=52.2->75.5C
+=== DEC15_STD ===
+DEV: Turnip Adreno (TM) 750 | api=1.4.370 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.5MB BC1=22.1MB BC3=44.1MB ASTC4x4=44.1MB ASTC6x6=25.9MB
+RES_GPU(ASTC4x4_32L): 864p=2.66ms 960p=3.02ms 1080p=3.84ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=1.97ms gpu=7.05ms wall=8.17ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=3.03ms gpu=10.44ms wall=11.93ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=4.51ms gpu=16.59ms wall=18.52ms
+CANARY_1440p: start=5.92ms end=6.13ms drift=3.6% | gpu_temp=51.8->73.2C
+=== DEC15_AIO_2 ===
+DEV: Turnip Adreno (TM) 750 | api=1.4.370 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.5MB BC1=22.1MB BC3=44.1MB ASTC4x4=44.1MB ASTC6x6=25.9MB
+RES_GPU(ASTC4x4_32L): 864p=2.63ms 960p=3.00ms 1080p=3.83ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=2.13ms gpu=7.03ms wall=8.26ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=2.91ms gpu=10.26ms wall=11.77ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=3.82ms gpu=15.01ms wall=16.77ms
+CANARY_1440p: start=5.81ms end=6.13ms drift=5.5% | gpu_temp=51.0->71.6C

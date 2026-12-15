@@ -1,0 +1,58 @@
+/data/data/com.termux/files/home/turnip-audit/reports/spv/fuzzy_v2.vert
+/data/data/com.termux/files/home/turnip-audit/reports/spv/fuzzy_v2.frag
+=== SYSTEM ===
+DEV: Adreno (TM) 750 | api=1.3.128 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.4MB BC1=21.6MB BC3=42.9MB ASTC4x4=42.9MB ASTC6x6=21.5MB
+RES_GPU(ASTC4x4_32L): 720p=1.79ms 864p=2.56ms 960p=2.97ms 1080p=3.59ms 1200p=4.18ms 1440p=5.65ms
+TEX_L2_1L@864p(AF8):  RGBA8=2.60ms BC1=2.19ms BC3=2.19ms ASTC4x4=3.29ms ASTC6x6=3.27ms
+TEX_DRAM_32L@864p(AF8): RGBA8=13.33ms BC1=2.69ms BC3=3.23ms ASTC4x4=3.91ms ASTC6x6=3.79ms
+AF_ASTC4x4_32L@864p: 1x=0.84ms 4x=1.24ms 8x=1.71ms 16x=2.11ms
+AF_BC3_32L@864p:     1x=0.91ms 4x=1.30ms 8x=1.51ms 16x=1.73ms
+SHADOW_TAPS@864p: 1t=0.61ms 4t=1.36ms 9t=2.60ms 16t=4.34ms
+OVERDRAW@864p:    1x=0.38ms 2x=0.78ms 4x=1.55ms 8x=3.13ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=1.77ms gpu=5.77ms wall=6.86ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=2.55ms gpu=8.48ms wall=9.84ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=3.69ms gpu=12.72ms wall=14.51ms
+CANARY_1440p: start=5.65ms end=6.11ms drift=8.1%
+=== DEC15_AIO ===
+DEV: Turnip Adreno (TM) 750 | api=1.4.370 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.5MB BC1=22.1MB BC3=44.1MB ASTC4x4=44.1MB ASTC6x6=25.9MB
+RES_GPU(ASTC4x4_32L): 720p=2.14ms 864p=2.98ms 960p=3.45ms 1080p=4.48ms 1200p=5.11ms 1440p=6.80ms
+TEX_L2_1L@864p(AF8):  RGBA8=3.53ms BC1=3.00ms BC3=2.99ms ASTC4x4=4.26ms ASTC6x6=4.26ms
+TEX_DRAM_32L@864p(AF8): RGBA8=15.88ms BC1=3.05ms BC3=3.79ms ASTC4x4=4.46ms ASTC6x6=4.28ms
+AF_ASTC4x4_32L@864p: 1x=0.96ms 4x=1.49ms 8x=2.00ms 16x=2.42ms
+AF_BC3_32L@864p:     1x=0.96ms 4x=1.36ms 8x=1.63ms 16x=2.02ms
+SHADOW_TAPS@864p: 1t=0.73ms 4t=1.64ms 9t=3.43ms 16t=5.89ms
+OVERDRAW@864p:    1x=0.45ms 2x=0.84ms 4x=1.89ms 8x=2.37ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=1.55ms gpu=9.03ms wall=9.99ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=2.18ms gpu=15.34ms wall=16.77ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=4.51ms gpu=17.38ms wall=19.39ms
+CANARY_1440p: start=6.71ms end=6.75ms drift=0.5%
+=== DEC15_STD ===
+DEV: Turnip Adreno (TM) 750 | api=1.4.370 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.5MB BC1=22.1MB BC3=44.1MB ASTC4x4=44.1MB ASTC6x6=25.9MB
+RES_GPU(ASTC4x4_32L): 720p=2.52ms 864p=3.47ms 960p=4.08ms 1080p=5.07ms 1200p=5.87ms 1440p=7.87ms
+TEX_L2_1L@864p(AF8):  RGBA8=4.02ms BC1=3.52ms BC3=3.51ms ASTC4x4=5.03ms ASTC6x6=5.02ms
+TEX_DRAM_32L@864p(AF8): RGBA8=15.99ms BC1=3.58ms BC3=4.07ms ASTC4x4=5.10ms ASTC6x6=5.07ms
+AF_ASTC4x4_32L@864p: 1x=1.11ms 4x=1.76ms 8x=2.37ms 16x=2.85ms
+AF_BC3_32L@864p:     1x=1.12ms 4x=1.54ms 8x=1.81ms 16x=2.18ms
+SHADOW_TAPS@864p: 1t=0.85ms 4t=1.76ms 9t=3.36ms 16t=5.64ms
+OVERDRAW@864p:    1x=0.43ms 2x=0.81ms 4x=1.57ms 8x=2.74ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=1.62ms gpu=9.81ms wall=11.17ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=4.08ms gpu=14.42ms wall=16.72ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=6.47ms gpu=19.61ms wall=22.37ms
+CANARY_1440p: start=7.89ms end=7.83ms drift=-0.8%
+=== STEVEN_R4 ===
+DEV: Turnip Adreno (TM) 750 | api=1.4.370 | ts_bits=48 period=52.08ns
+VRAM_32L: RGBA8=172.5MB BC1=22.1MB BC3=44.1MB ASTC4x4=44.1MB ASTC6x6=25.9MB
+RES_GPU(ASTC4x4_32L): 720p=2.52ms 864p=3.48ms 960p=4.08ms 1080p=5.08ms 1200p=6.35ms 1440p=9.29ms
+TEX_L2_1L@864p(AF8):  RGBA8=4.81ms BC1=3.97ms BC3=3.53ms ASTC4x4=5.01ms ASTC6x6=5.01ms
+TEX_DRAM_32L@864p(AF8): RGBA8=15.80ms BC1=3.60ms BC3=4.20ms ASTC4x4=5.16ms ASTC6x6=5.05ms
+AF_ASTC4x4_32L@864p: 1x=1.13ms 4x=1.76ms 8x=2.36ms 16x=2.82ms
+AF_BC3_32L@864p:     1x=1.09ms 4x=1.52ms 8x=1.86ms 16x=2.21ms
+SHADOW_TAPS@864p: 1t=0.85ms 4t=1.76ms 9t=3.34ms 16t=5.69ms
+OVERDRAW@864p:    1x=0.44ms 2x=0.85ms 4x=1.56ms 8x=2.74ms
+GTA_24P_3SUB[1200_draws]: cpu_rec_sub=2.13ms gpu=9.46ms wall=10.72ms
+GTA_24P_3SUB[2000_draws]: cpu_rec_sub=3.26ms gpu=13.74ms wall=15.42ms
+GTA_24P_3SUB[3000_draws]: cpu_rec_sub=4.39ms gpu=19.33ms wall=21.36ms
+CANARY_1440p: start=7.80ms end=7.86ms drift=0.7%

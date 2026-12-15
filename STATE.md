@@ -34,7 +34,13 @@ Next: COMPLETE — `Turnip-v27.0.0-20261215-r2-Banners-AIO.zip` (`3ce7068f30`) i
 ## Open Upstream Mesa MRs to Watch (`gitlab.freedesktop.org/mesa/mesa`)
 - `!46400` (`VK_KHR_pipeline_binary`), `!46556` (`ir3` early preamble), `!47105` (`ir3: getting mad'er`), `!39751` (`[DRAFT] tu/kgsl: timeline-based queue and sync primitives`).
 
+## Native Vulkan GTA V Android (`com.thegwchr.fuzzy`) Audit (2026-12-16)
+- **Architecture:** Native ARM64 RAGE + Vulkan 1.3 + pre-compiled SPIR-V (`android_spv_final`, ASTC asset pack; optional `-usePCAssets` for BCn). No DXVK/Wine.
+- **Clock-Parity A-B-C-A (`reports/fuzzy_abca_20261216.txt`, `51.0–52.2°C` start):** YAAP `SYSTEM` (`1.3.128`, `E031.45.02.26`) beat `DEC15_AIO` (`3ce7068f30`) across `864p`/`960p`/`1080p` ASTC (`2.53/2.92/3.67 ms` vs `2.65/3.07/3.83 ms`) and `24p/3sub` `1200–3000` draws (`7.72/11.30/15.76 ms` wall vs `8.24/11.85/16.69 ms`). `DEC15_AIO` beat `DEC15_STD` by `-9.9%` at `3000` draws (`16.69` vs `18.52 ms`) and stayed steadier on the `1440p` canary (`71.6–72.4°C` vs `75.5°C`).
+- **Settings Scaling (`reports/fuzzy_v2_bench_20261216.txt`):** `2112×960` is the GPU knee (`+16%` over `1900×864`, vs `+25–30%` to `2376×1080`). AF on ASTC scales `2.5×` at `16×` (cap at `4×`/`8×`); `SHADOW_TAPS` scales `7.1–8.1×` (`SOFT SHADOWS: LOW`); `OVERDRAW` scales `8.2×` (cap `GRASS`/`PARTICLES`). Primary: `SYSTEM`, Turnip fallback: `DEC15_AIO`.
+
 ## Log
 - 2026-11-24: Phases 1–3 complete with timeline semaphore isolation on Adreno 750.
 - 2026-12-07: Promoted `Banners-AIO v27.0.0-20261205-r4` (`aef7195d4f`); audited MojoLauncher + DXVK UBWC format lists.
 - 2026-12-16: Promoted `Banners-AIO v27.0.0-20261215-r2` (`3ce7068f30` + DD v1.6.0); audited `StevenMXZ R4`/`R4-patch` and closed-source `MrPurple666 T31`/`T31v1`/`T31v2` (disqualified: `T31v2` hard-disables UBWC, 4.1x bandwidth loss; all `T31x` 2x+ slower binds).
+- 2026-12-16: Benchmarked native Vulkan `SYSTEM` vs `DEC15_AIO`/`DEC15_STD`/`STEVEN_R4` (`vk_fuzzy_bench_v2`, A-B-C-A clock-parity) for `com.thegwchr.fuzzy`.
